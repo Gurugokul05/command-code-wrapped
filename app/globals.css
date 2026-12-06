@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  /* Fixed retro palette — one dark base + phosphor accents. */
+  --ink: #070b08;
+  --ink-2: #10160f;
+  --paper: #d8f3c8;
+  --green: #4ade80;
+  --amber: #ffb000;
+  --pink: #ff4d9d;
+  --cyan: #22d3ee;
+  --red: #ff5252;
+  --yellow: #ffe14d;
+  --line: #2a3a2c;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-term), ui-monospace, monospace;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  font-smooth: never;
+  overscroll-behavior: none;
+  text-rendering: optimizeSpeed;
+}
+
+/* Pixel art crispness for any bitmap/emoji sprite. */
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Pixel headings: Press Start 2P, uppercase, no anti-aliasing help. */
+.font-pixel {
+  font-family: var(--font-pixel), ui-monospace, monospace;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+
+/* Fluid pixel type that never clips. */
+.pixel-title {
+  font-family: var(--font-pixel), ui-monospace, monospace;
+  text-transform: uppercase;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  font-size: clamp(1.4rem, 8.5vw, 2.6rem);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+.pixel-h2 {
+  font-family: var(--font-pixel), ui-monospace, monospace;
+  text-transform: uppercase;
+  line-height: 1.25;
+  font-size: clamp(1rem, 5.6vw, 1.65rem);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.pixel-num {
+  font-family: var(--font-pixel), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.pixel-label {
+  font-family: var(--font-pixel), ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: clamp(0.5rem, 2.6vw, 0.72rem);
+  line-height: 1.5;
+}
+
+.term-body {
+  font-family: var(--font-term), ui-monospace, monospace;
+  font-size: clamp(1rem, 4.6vw, 1.35rem);
+  line-height: 1.35;
+}
+
+/* Hard pixel border + stepped drop shadow. */
+.px-border {
+  border: 3px solid var(--paper);
+  box-shadow: 4px 4px 0 #000;
+}
+.px-shadow {
+  box-shadow: 4px 4px 0 #000;
+}
+.px-shadow-sm {
+  box-shadow: 2px 2px 0 #000;
+}
+
+/* Dither / checkerboard used instead of gradients. */
+.dither {
+  background-image:
+    repeating-conic-gradient(
+      currentColor 0% 25%,
+      transparent 0% 50%
+    );
+  background-size: 8px 8px;
+}
+
+.checker {
+  background-color: var(--ink-2);
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.06) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.06) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.06) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.06) 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+}
+
+/* Scanline overlay (very low opacity). */
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.16) 0px,
+    rgba(0, 0, 0, 0.16) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+  z-index: 40;
+}
+
+/* Blinking block cursor. */
+@keyframes px-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.px-cursor {
+  display: inline-block;
+  width: 0.65em;
+  height: 1em;
+  background: currentColor;
+  vertical-align: text-bottom;
+  animation: px-blink 1s steps(1, end) infinite;
+}
+
+/* Twinkle for the star field (stepped). */
+@keyframes px-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Flame flicker: 3 discrete frames via steps. */
+@keyframes px-flame {
+  0%,
+  100% {
+    transform: scaleY(1) translateY(0);
+  }
+  33% {
+    transform: scaleY(0.88) translateY(2px);
+  }
+  66% {
+    transform: scaleY(1.06) translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .scanlines::after {
+    display: none;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+::selection {
+  background: var(--green);
+  color: var(--ink);
+}

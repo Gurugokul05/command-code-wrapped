@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: ${{ matrix.os }} · Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [18, 20]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Build (static UI + CLI bundle)
+        run: npm run build
+
+      - name: Verify packaged files
+        run: npm pack --dry-run
+
+      - name: Smoke-test the CLI bundle
+        shell: bash
+        run: |
+          node dist/cli.cjs --version
+          node dist/cli.cjs --help
+
+      - name: Smoke-test --out against a fixture
+        shell: bash
+        run: |
+          FIX="$RUNNER_TEMP/cc-fixture/projects/demo"
+          mkdir -p "$FIX"
+          cat > "$FIX/s.jsonl" <<'EOF'
+          {"type":"session","timestamp":"2026-06-01T10:00:00.000Z","cwd":"/work/demo"}
+          {"type":"message","timestamp":"2026-06-01T10:01:00.000Z","message":{"role":"user","content":[{"type":"text","text":"hi"}]}}
+          {"type":"message","timestamp":"2026-06-01T10:02:00.000Z","message":{"role":"assistant","content":[{"type":"tool_use","id":"t","name":"write_file","input":{"file_path":"/work/demo/a.ts","content":"a\nb"}}]}}
+          EOF
+          node dist/cli.cjs --dir "$RUNNER_TEMP/cc-fixture" --out out.json
+          node -e "const j=require('./out.json'); if(j.totals.sessions!==1)process.exit(1); console.log('ok', j.totals.sessions, j.topLanguages[0].name)"

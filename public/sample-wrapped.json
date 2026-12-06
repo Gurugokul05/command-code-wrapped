@@ -1,0 +1,110 @@
+﻿{
+  "meta": {
+    "year": 2026,
+    "generatedAt": "2026-12-31T23:59:00.000Z",
+    "sourceDir": "/Users/you/.commandcode",
+    "sessionCount": 214,
+    "transcriptFilesParsed": 214,
+    "transcriptFilesFailed": 0
+  },
+  "totals": {
+    "sessions": 214,
+    "prompts": 1874,
+    "activeHours": 412.5,
+    "messages": 38920,
+    "toolCalls": 24311
+  },
+  "lines": {
+    "added": 184302,
+    "removed": 41277
+  },
+  "filesTouched": 2318,
+  "topProjects": [
+    { "name": "atlas-api", "count": 58 },
+    { "name": "pulse-dashboard", "count": 41 },
+    { "name": "shipyard-cli", "count": 33 },
+    { "name": "notes-engine", "count": 19 },
+    { "name": "personal-site", "count": 12 }
+  ],
+  "topLanguages": [
+    { "name": "TypeScript", "count": 6241 },
+    { "name": "Python", "count": 2718 },
+    { "name": "CSS", "count": 1509 },
+    { "name": "Rust", "count": 884 },
+    { "name": "SQL", "count": 512 },
+    { "name": "Markdown", "count": 301 }
+  ],
+  "busiestDay": { "date": "2026-09-18", "count": 286 },
+  "streak": { "longest": 23, "start": "2026-03-02", "end": "2026-03-24" },
+  "peakHour": 23,
+  "peakHourLabel": "Night Owl",
+  "weekday": {
+    "counts": [1820, 5210, 5480, 5390, 5020, 4110, 2480],
+    "total": 29510
+  },
+  "taste": [
+    {
+      "text": "Use object parameters for functions with two or more arguments.",
+      "category": "Code Style"
+    },
+    {
+      "text": "Prefer conditional UI rendering — hide controls rather than disabling them.",
+      "category": "UI"
+    },
+    {
+      "text": "Never invent URLs or credentials; reuse only values that exist in the codebase.",
+      "category": "Safety"
+    },
+    {
+      "text": "Run the type checker and tests before considering a task complete.",
+      "category": "Workflow"
+    },
+    {
+      "text": "Preserve existing visual language and animation unless a change is strictly necessary.",
+      "category": "UI"
+    }
+  ],
+  "archetype": {
+    "key": "full-stack",
+    "title": "The Full-Stack",
+    "description": "Front to back, you own the whole stack.",
+    "score": 88,
+    "runnerUp": "polyglot",
+    "signals": [
+      "44% frontend / 41% backend",
+      "you touched 6 languages"
+    ],
+    "ranked": [
+      { "key": "full-stack", "score": 88 },
+      { "key": "polyglot", "score": 80 },
+      { "key": "architect", "score": 71 }
+    ]
+  },
+  "modelUsage": [
+    { "name": "atlas-v3-pro", "messages": 9800, "sharePct": 42.5 },
+    { "name": "atlas-v3-flash", "messages": 6400, "sharePct": 27.8 },
+    { "name": "nova-mini", "messages": 4100, "sharePct": 17.8 },
+    { "name": "quill-8b", "messages": 1850, "sharePct": 8.0 },
+    { "name": "spark-tiny", "messages": 900, "sharePct": 3.9 }
+  ],
+  "topModel": "atlas-v3-pro",
+  "tokens": {
+    "input": 41200000,
+    "output": 6100000,
+    "cache": 28800000,
+    "total": 47300000
+  },
+  "biggestSession": {
+    "id": "9f2c1a7b-sample",
+    "date": "2026-09-18",
+    "project": "atlas-api",
+    "tokens": 4820000,
+    "input": 4610000,
+    "output": 210000,
+    "prompts": 34,
+    "durationMinutes": 212,
+    "topModel": "atlas-v3-pro"
+  },
+  "avgTokensPerSession": 221028,
+  "avgTokensPerPrompt": 25240
+}
