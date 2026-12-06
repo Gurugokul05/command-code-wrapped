@@ -42,7 +42,8 @@
     "aggregate": "tsx scripts/aggregate.ts",
     "test": "node scripts/run-tests.cjs",
     "archetype:scores": "tsx scripts/score-distribution.ts",
-    "pack:check": "npm pack --dry-run"
+    "pack:check": "npm pack --dry-run",
+    "verify:publish": "node scripts/verify-publish.cjs"
   },
   "dependencies": {
     "framer-motion": "^11.18.2",

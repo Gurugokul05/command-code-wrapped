@@ -41,6 +41,9 @@ jobs:
       - name: Verify packaged files
         run: npm pack --dry-run
 
+      - name: Check shipped files for personal data
+        run: node scripts/check-personal-data.cjs
+
       - name: Smoke-test the CLI bundle
         shell: bash
         run: |
