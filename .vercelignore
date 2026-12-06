@@ -1,0 +1,10 @@
+# Never upload session-derived data or local build output.
+# `npm run build` already strips these from out/, this is a second guard for
+# drag-and-drop / CLI deploys that upload the working tree directly.
+public/wrapped.json
+out/wrapped.json
+out/index.txt
+.commandcode
+shots
+shots2
+*.tgz

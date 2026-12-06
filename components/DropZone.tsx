@@ -63,11 +63,12 @@ export function DropZone({ onLoad, error }: Props) {
         <p className="pixel-label mt-3 text-[#4ade80]">Command Code Wrapped</p>
         <h1 className="pixel-h2 mt-3 text-[#d8f3c8]">Drop your wrapped.json here</h1>
         <p className="term-body mt-3 max-w-xs text-[#9fbf98]">
-          No data was served with this page. Generate a wrap with{" "}
+          This page has no data — it only ever shows the wrap you give it. Build
+          yours from your own Command Code sessions with{" "}
           <code className="border-[2px] border-[#4ade80] px-1 text-[#4ade80]">
-            npx command-code-wrapped
+            npx command-code-wrapped --out wrapped.json
           </code>{" "}
-          and drop the resulting file below.
+          then drop the resulting file below.
         </p>
 
         <div

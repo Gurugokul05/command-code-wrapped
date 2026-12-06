@@ -32,7 +32,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build:ui": "next build",
+    "build:ui": "next build && node scripts/strip-personal-data.cjs out",
     "build:cli": "tsup && tsx scripts/copy-ui.ts",
     "build": "npm run build:ui && npm run build:cli",
     "prepublishOnly": "npm run build && npm run test",

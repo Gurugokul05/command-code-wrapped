@@ -52,7 +52,7 @@ npx command-code-wrapped --anonymize
 The CLI prints a short summary when it finishes:
 
 ```
-  ✓ 68 sessions · 324 prompts · 68.9 active hours · The Refactorer
+  ✓ 214 sessions · 1874 prompts · 412.5 active hours · The Full-Stack
 ```
 
 ---
