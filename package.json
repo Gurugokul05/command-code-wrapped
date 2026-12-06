@@ -10,6 +10,14 @@
     "coding-agent"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Gurugokul05/command-code-wrapped.git"
+  },
+  "homepage": "https://github.com/Gurugokul05/command-code-wrapped#readme",
+  "bugs": {
+    "url": "https://github.com/Gurugokul05/command-code-wrapped/issues"
+  },
   "bin": {
     "command-code-wrapped": "dist/cli.cjs"
   },

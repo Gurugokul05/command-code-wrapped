@@ -7,6 +7,8 @@ stats, an archetype reveal, and PNG exports included.
 
 **Everything runs locally. No network calls, no telemetry.**
 
+> GitHub: [github.com/Gurugokul05/command-code-wrapped](https://github.com/Gurugokul05/command-code-wrapped)
+
 ---
 
 ## One-line install & run

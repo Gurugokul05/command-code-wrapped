@@ -5,7 +5,7 @@ import { SlideShell } from "./SlideShell";
 import { PixelIcon } from "../pixel/PixelIcon";
 import { COLORS, PALETTES } from "@/lib/palettes";
 
-const REPO_URL = "https://github.com/commandcode-ai/command-code-wrapped";
+const REPO_URL = "https://github.com/Gurugokul05/command-code-wrapped";
 
 /**
  * Final "Run your own" slide — shows the one-line command and the repo link so
