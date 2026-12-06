@@ -1,6 +1,6 @@
 {
   "name": "command-code-wrapped",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A Spotify-Wrapped-style recap of your year with the Command Code coding agent. Runs entirely locally.",
   "keywords": [
     "command-code",
@@ -35,7 +35,7 @@
     "build:ui": "next build && node scripts/strip-personal-data.cjs out",
     "build:cli": "tsup && tsx scripts/copy-ui.ts",
     "build": "npm run build:ui && npm run build:cli",
-    "prepublishOnly": "npm run build && npm run test",
+    "prepublishOnly": "npm run build && npm run test && node scripts/check-personal-data.cjs",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
